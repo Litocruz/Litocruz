@@ -1,0 +1,104 @@
+SERVIDOR | SISTEMA OPERATIVO | ESTADO | VERSION CROWDSTRIKE
+--------------------------------------------------------------------------------
+DWH02DES
+DEVELOPMENT03
+
+dwh01des | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+famaafm02des | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+jirahspbd-test | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+mongodb03des | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+mongodb04des | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+MOVISALUD01DES | SLES 15.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+patwindb02des | SLES 15.3 | INSTALADO / ACTIVO | version = 7.39.19204.0
+pid01 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+PROMISEDLAND01 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+sapspa01 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+setdb01des | SLES 15.3 | INSTALADO / ACTIVO | version = 7.39.19204.0
+spadb | SLES 15.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+webpub01des | SLES 15.2 | INSTALADO / ACTIVO | version = 7.39.19204.0
+famaapp01des | SLES 12.5 | FALLO | NO INSTALADO - ERROR
+intrahsp04des | SLES 12.5 | INSTALADO / ACTIVO | version = 7.39.19204.0
+development03 | Ubuntu 20.04 | FALLO | NO INSTALADO - ERROR
+dlab01 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+dokuflex01test | Ubuntu 16.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+iptv01des | Ubuntu 12.04 | FALLO | NO INSTALADO - ERROR
+kabisoft02 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+sau01des | Ubuntu 20.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+HSPEIWSTEST | OracleLinux 8.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+bbddspaua01 | SLES 15.5 | INSTALADO / ACTIVO | version = 7.39.19204.0
+dwh01 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+etccons01 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+famaafm02 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+gota04 | SLES 15.3 | INSTALADO / ACTIVO | version = 7.39.19204.0
+intranethsp04 | SLES 15.5 | INSTALADO / ACTIVO | version = 7.39.19204.0
+ipquorum03 | SLES 15.2 | FALLO | NO INSTALADO - ERROR
+ipquorum04 | SLES 15.2 | FALLO | NO INSTALADO - ERROR
+ipquorum06 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+mongodb | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+mongodb01 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+mongodb04 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+MOVISALUD01 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+MOVISALUDBD01 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+MOVISALUDINVSQL | SLES 15.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+OMIQ01 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+opsmanager01 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+pip01 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+pipdb | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+piqdb | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+proxy-pass-ha | SLES 15.6 | INSTALADO / ACTIVO | version = 7.39.19204.0
+proxy-pass-ir | SLES 15.3 | INSTALADO / ACTIVO | version = 7.39.19204.0
+redcapapp01 | SLES 15.5 | INSTALADO / ACTIVO | version = 7.39.19204.0
+rman19 | SLES 15.3 | INSTALADO / ACTIVO | version = 7.39.19204.0
+sapspe | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+sapspf01 | SLES 15.7 | FALLO | NO INSTALADO - ERROR
+sapspu01 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+setapp01 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+spbdb | SLES 15.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+speas02 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+speas06 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+spedb | SLES 15.2 | INSTALADO / ACTIVO | version = 7.39.19204.0
+spfdb | SLES 15.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+srv-db-storage-pifs | SLES 15.5 | INSTALADO / ACTIVO | version = 7.39.19204.0
+susemanager02 | SLES 15.4 | FALLO | NO INSTALADO - ERROR
+susemanager01 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+suse-sb1 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+wdisp01pro | SLES 15.2 | INSTALADO / ACTIVO | version = 7.39.19204.0
+webpub01 | SLES 15.2 | FALLO | NO INSTALADO - ERROR
+webpub04 | SLES 15.5 | INSTALADO / ACTIVO | version = 7.39.19204.0
+bastion02 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+exhsp-proxy-pass-int-2026 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+sapcconnect01 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+zabbix01 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+dns01 | SLES 12.5 | INSTALADO / ACTIVO | version = 7.39.19204.0
+dns02 | SLES 12.5 | INSTALADO / ACTIVO | version = 7.39.19204.0
+dns04 | SLES 12.5 | FALLO | NO INSTALADO - ERROR
+dns05 | SLES 12.5 | FALLO | NO INSTALADO - ERROR
+famaapp01 | SLES 12.5 | FALLO | NO INSTALADO - ERROR
+intrahsp02 | SLES 12.5 | INSTALADO / ACTIVO | version = 7.39.19204.0
+intrahsp03 | SLES 12.5 | INSTALADO / ACTIVO | version = 7.39.19204.0
+jartum | SLES 12.5 | INSTALADO / ACTIVO | version = 7.39.19204.0
+openlab01 | SLES 12.5 | INSTALADO / ACTIVO | version = 7.39.19204.0
+puigmal | SLES 12.5 | INSTALADO / ACTIVO | version = 7.39.19204.0
+sw-backups | SLES 12.5 | INSTALADO / ACTIVO | version = 7.39.19204.0
+taonet02 | SLES 12.1 | FALLO | NO INSTALADO - ERROR
+trak03 | SLES 12.5 | INSTALADO / ACTIVO | version = 7.39.19204.0
+appwmp01 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+atb01 | Ubuntu 20.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+bacteriemies01 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+dokuflex01 | Ubuntu 16.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+dokuflex01cons | Ubuntu 16.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+gestioip | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+jenkins01 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+kabisoft01 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+moodle | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+omaweb01 | Ubuntu 20.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+recerca02 | Ubuntu 14.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+sau01 | Ubuntu 20.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+scannessus01 | Ubuntu 20.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+sonarqube01 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+xicvar01 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+bastion01 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.39.19204.0
+codiasshsp01 | Debian 12.7 | INSTALADO / ACTIVO | version = 7.39.19204.0
+codiasshsp02 | Debian 12 | INSTALADO / ACTIVO | version = 7.39.19204.0
+IRWEBFRONT01 | Debian 12.15 | INSTALADO / ACTIVO | version = 7.39.19204.0
+foreman01 | Rocky 9.5 | FALLO | NO INSTALADO - ERROR

@@ -1,0 +1,115 @@
+SERVIDOR | SISTEMA OPERATIVO | ESTADO | VERSION CROWDSTRIKE
+--------------------------------------------------------------------------------
+IRWEBDB01 | Debian 12 | INSTALADO / ACTIVO | version = 7.40.19312.0
+mongodb | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+mongodb03 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+mongodb04 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+omiq01sql | SLES 15.7 | INSTALADO / ACTIVO | version = 7.40.19312.0
+openlab05 | SLES 12.5 | INSTALADO / ACTIVO | version = 7.40.19312.0
+pipdb | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+rman01 | SLES 15.2 | INSTALADO / ACTIVO | version = 7.40.19312.0
+rman19 | SLES 15.3 | INSTALADO / ACTIVO | version = 7.40.19312.0
+setdb01 | SLES 15.3 | INSTALADO / ACTIVO | version = 7.40.19312.0
+spedb | SLES 15.2 | INSTALADO / ACTIVO | version = 7.40.19312.0
+sppdb | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+spudb | SLES 15.7 | INSTALADO / ACTIVO | version = 7.40.19312.0
+srv-db-storage-pifs | SLES 15.5 | INSTALADO / ACTIVO | version = 7.40.19312.0
+trak03 | SLES 12.5 | INSTALADO / ACTIVO | version = 7.40.19312.0
+dwh02des | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+mongodb02des | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+mongodb03des | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+mongodb04des | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+OMIQ01SQLDES | SLES 15.7 | INSTALADO / ACTIVO | version = 7.40.19312.0
+patwindb02des | SLES 15.3 | INSTALADO / ACTIVO | version = 7.40.19312.0
+setdb01des | SLES 15.3 | INSTALADO / ACTIVO | version = 7.40.19312.0
+app-nnn | SLES 15.5 | INSTALADO / ACTIVO | version = 7.40.19312.0
+etccons01 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+exhsp-proxy-pass | SLES 15.2 | INSTALADO / ACTIVO | version = 7.40.19312.0
+famaafm02 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+gota04 | SLES 15.3 | INSTALADO / ACTIVO | version = 7.40.19312.0
+intranethsp04 | SLES 15.5 | INSTALADO / ACTIVO | version = 7.40.19312.0
+ipquorum03 | SLES 15.2 | INSTALADO / ACTIVO | version = 7.39.19204.0
+ipquorum06 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.40.19312.0
+jirahspbd | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+MOVISALUD01 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.40.19312.0
+OMIQ01 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.40.19312.0
+opsmanager01 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+piq01 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+proxy-pass | SLES 15.1 | INSTALADO / ACTIVO | version = 7.39.19204.0
+proxypass01 | SLES 15.6 | INSTALADO / ACTIVO | version = 7.40.19312.0
+sapspb01 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.40.19312.0
+sapspe | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+sapspp01 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+sapspu01 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.40.19312.0
+sescli01 | SLES 15.5 | INSTALADO / ACTIVO | version = 7.40.19312.0
+speas01 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+speas02 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+speas03 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+speas05 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+srv-web-api-pifs | SLES 15.5 | FALLO | NO INSTALADO - ERROR
+susemanager02 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.39.19204.0
+sycai01 | SLES 15.6 | INSTALADO / ACTIVO | version = 7.40.19312.0
+webir01 | SLES 15.3 | INSTALADO / ACTIVO | version = 7.40.19312.0
+wdisp01pro | SLES 15.2 | INSTALADO / ACTIVO | version = 7.40.19312.0
+webir02 | SLES 15.3 | INSTALADO / ACTIVO | version = 7.40.19312.0
+webpub02 | SLES 15.2 | INSTALADO / ACTIVO | version = 7.40.19312.0
+WEBPUB05 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.40.19312.0
+exhsp-proxy-pass-2026 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.40.19312.0
+sapcconnect01 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+sles15sp6-7 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.40.19312.0
+zabbix01 | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+dns04 | SLES 12.5 | FALLO | NO INSTALADO - ERROR
+dns05 | SLES 12.5 | FALLO | NO INSTALADO - ERROR
+intrahsp01 | SLES 12.5 | INSTALADO / ACTIVO | version = 7.40.19312.0
+intrahsp02 | SLES 12.5 | INSTALADO / ACTIVO | version = 7.40.19312.0
+intrahsp03 | SLES 12.5 | INSTALADO / ACTIVO | version = 7.40.19312.0
+openlab01 | SLES 12.5 | INSTALADO / ACTIVO | version = 7.40.19312.0
+puigmal | SLES 12.5 | INSTALADO / ACTIVO | version = 7.40.19312.0
+puigsacalm | SLES 12.5 | INSTALADO / ACTIVO | version = 7.40.19312.0
+taonet02 | SLES 12.1 | FALLO | NO INSTALADO - ERROR
+appwmp01 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+arum01 | Ubuntu 18.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+bacteriemies01 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+dna-backups | Ubuntu 16.04 | FALLO | NO INSTALADO - ERROR
+dokuflex01 | Ubuntu 16.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+gestioip | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+gitlab01 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+jenkins01 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+jirahsp | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+moodle | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+nexus01 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+redis01 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+sau01 | Ubuntu 20.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+scannessus01 | Ubuntu 20.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+sonarqube01 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+ubuntu01 | Ubuntu 16.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+xicvar01 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+codiasshsp01 | Debian 12.7 | INSTALADO / ACTIVO | version = 7.40.19312.0
+HSPEIXERO02 | OracleLinux 8.7 | INSTALADO / ACTIVO | version = 7.40.19312.0
+codiasshsp02 | Debian 12 | INSTALADO / ACTIVO | version = 7.40.19312.0
+IRWEBFRONT01 | Debian 12.15 | INSTALADO / ACTIVO | version = 7.40.19312.0
+crd02 | openSUSE 13.2 | FALLO | NO INSTALADO - ERROR
+gestprj01 | RedHat 7.2 | FALLO | NO INSTALADO - ERROR
+jumpboxedr01 | CentOS 7.9 | FALLO | NO INSTALADO - ERROR
+petitsacasa01 | SLES 11.1 | FALLO | NO INSTALADO - ERROR
+pyxisgr01 | CentOS 7.7 | FALLO | NO INSTALADO - ERROR
+stor2rrd01 | CentOS 7.2 | FALLO | NO INSTALADO - ERROR
+gota04des | SLES 15.3 | INSTALADO / ACTIVO | version = 7.40.19312.0
+jirahspbd-test | SLES 15.4 | INSTALADO / ACTIVO | version = 7.40.19312.0
+MOVISALUD01DES | SLES 15.7 | INSTALADO / ACTIVO | version = 7.40.19312.0
+pid01 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.40.19312.0
+sapspa01 | SLES 15.7 | INSTALADO / ACTIVO | version = 7.40.19312.0
+sescli01des | SLES 15.5 | INSTALADO / ACTIVO | version = 7.40.19312.0
+wdisp01des | SLES 15.6 | INSTALADO / ACTIVO | version = 7.40.19312.0
+webpub01des | SLES 15.2 | INSTALADO / ACTIVO | version = 7.40.19312.0
+webpub02des | SLES 15.2 | INSTALADO / ACTIVO | version = 7.40.19312.0
+intrahsp01des | SLES 12.5 | INSTALADO / ACTIVO | version = 7.40.19312.0
+intrahsp02des | SLES 12.5 | INSTALADO / ACTIVO | version = 7.40.19312.0
+dlab01 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+iptv01des | Ubuntu 12.04 | FALLO | NO INSTALADO - ERROR
+jirahsp-test | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+kabisoft02 | Ubuntu 22.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+sau01des | Ubuntu 20.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+webapps01 | Ubuntu 20.04 | INSTALADO / ACTIVO | version = 7.40.19312.0
+HSPEIWSTEST | OracleLinux 8.7 | INSTALADO / ACTIVO | version = 7.40.19312.0
+gestprj01des | RedHat 7.2 | FALLO | NO INSTALADO - ERROR

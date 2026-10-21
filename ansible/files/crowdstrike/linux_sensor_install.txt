@@ -1,0 +1,13 @@
+1.Download the Falcon sensor installer 
+2.Copy your Customer ID Checksum (CID), displayed on Sensor Downloads.
+3.Run the installer, substituting <installer_filename> with your installer's file name.
+*Installing the sensor requires sudo privileges.
+	Ubuntu: sudo dpkg -i <installer_filename>
+	RHEL, CentOS, Amazon Linux: sudo yum install <installer_filename>
+	SLES: sudo zypper install <installer_filename>
+
+4.Set your CID on the sensor, substituting <CID> with your CID.
+	All OSes: sudo /opt/CrowdStrike/falconctl -s --cid=<CID>
+5.Start the sensor manually.
+	Hosts with SysVinit: sudo service falcon-sensor start
+	Hosts with Systemd: sudo systemctl start falcon-sensor

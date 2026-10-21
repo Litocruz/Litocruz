@@ -1,0 +1,80 @@
+======================================================================
+REPORTE DE AUDITORIA FORENSE - INCIDENTE DE SEGURIDAD
+Generado: {{ lookup('pipe', 'date "+%Y-%m-%d %H:%M:%S"') }}
+RESUMEN EJECUTIVO GLOBAL
+
+{% set hosts_ioc = [] %}
+{% set hosts_proc = [] %}
+{% for h in ansible_play_hosts %}
+{% if hostvars[h].archivos_encontrados is defined and (hostvars[h].archivos_encontrados.stdout_lines | default([]) | length > 0) %}
+{% set _ = hosts_ioc.append(h) %}
+{% endif %}
+{% if hostvars[h].procesos_sospechosos is defined and (hostvars[h].procesos_sospechosos.stdout_lines | default([]) | length > 0) %}
+{% set _ = hosts_proc.append(h) %}
+{% endif %}
+{% endfor %}
+
+Total Servidores Auditados: {{ ansible_play_hosts | length }}
+
+Servidores con Archivos IOC: {{ hosts_ioc | length }}
+
+Servidores con Procesos Sospechosos: {{ hosts_proc | length }}
+
+Estado General: {{ 'CRITICO - AMENAZA CONFIRMADA' if (hosts_ioc | length > 0 or hosts_proc | length > 0) else 'LIMPIO / SIN HALLAZGOS' }}
+
+{% if hosts_ioc | length > 0 %}
+[!] SERVIDORES COMPROMETIDOS POR ARCHIVOS IOC:
+{% for h in hosts_ioc %}
+
+{{ h }} (Archivos: {{ hostvars[h].archivos_encontrados.stdout_lines | length }})
+{% endfor %}
+{% endif %}
+
+{% if hosts_proc | length > 0 %}
+[!] SERVIDORES CON PROCESOS SOSPECHOSOS:
+{% for h in hosts_proc %}
+
+{{ h }} (Procesos: {{ hostvars[h].procesos_sospechosos.stdout_lines | length }})
+{% endfor %}
+{% endif %}
+
+======================================================================
+DETALLE INDIVIDUAL POR SERVIDOR
+{% for h in ansible_play_hosts %}
+
+SERVIDOR: {{ h }}
+
+Archivos IOC: {{ hostvars[h].archivos_encontrados.stdout_lines | default([]) | length }} detectados.
+{% if hostvars[h].archivos_encontrados is defined and hostvars[h].archivos_encontrados.stdout_lines | default([]) | length > 0 %}
+{% for f in hostvars[h].archivos_encontrados.stdout_lines %}
+
+{{ f }}
+{% endfor %}
+{% endif %}
+
+Procesos anomalos: {{ hostvars[h].procesos_sospechosos.stdout_lines | default([]) | length }} detectados.
+{% if hostvars[h].procesos_sospechosos is defined and hostvars[h].procesos_sospechosos.stdout_lines | default([]) | length > 0 %}
+{% for p in hostvars[h].procesos_sospechosos.stdout_lines %}
+
+{{ p }}
+{% endfor %}
+{% endif %}
+
+Persistencia (Cron activo):
+{% if hostvars[h].crontabs_audit is defined and hostvars[h].crontabs_audit.stdout_lines | default([]) | length > 0 %}
+{% for c in hostvars[h].crontabs_audit.stdout_lines %}
+
+{{ c }}
+{% endfor %}
+{% else %}
+
+Sin entradas de cron activas.
+{% endif %}
+
+Servicios activos: {{ hostvars[h].servicios_activos.stdout_lines | default([]) | length }}
+{% for s in hostvars[h].servicios_activos.stdout_lines | default([]) %}
+
+{{ s }}
+{% endfor %}
+
+{% endfor %}

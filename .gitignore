@@ -24,3 +24,6 @@
 
 # Archivos comprimidos pesados (evaluar si realmente deben ir en git)
 # *.zip
+*.rpm
+*.deb
+.vscode/

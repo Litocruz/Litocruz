@@ -1,0 +1,126 @@
+---
+- name: Despliegue Masivo y Reporte CrowdStrike Falcon
+  hosts: linux_bbdd:linux_servers:linux_legacy:k8s_nodes:storage_appliances
+  gather_facts: yes
+  become: yes
+  serial: 10
+  #serial: [1, 5, 10] # Lanza primero 1 (canario automático), luego 5, y si ambos lotes terminan sin problemas, escala a tandas de 10.
+  vars: 
+    falcon_cid: "326D100D186D42F3A47166CCEEC12179-FA"
+    falcon_tags: "SCSP"
+    local_pkg_dir: "files/crowdstrike"
+    report_path: "reporte_crowdstrike.txt"
+
+  tasks:
+    - block:
+        # 1. SELECCION DEL PAQUETE
+        - name: Determinar paquete para SUSE
+          set_fact:
+            installer_pkg: "{{ 'falcon-sensor-7.39.0-19204.suse15.x86_64.rpm' if ansible_distribution_major_version == '15' else ('falcon-sensor-7.39.0-19204.suse12.x86_64.rpm' if ansible_distribution_major_version == '12' else 'falcon-sensor-7.18.0-17106.suse11.x86_64.rpm') }}"
+            pkg_type: "zypper"
+          when: ansible_os_family == 'Suse'
+
+        - name: Determinar paquete para RedHat / Rocky / Oracle
+          set_fact:
+            installer_pkg: "{{ 'falcon-sensor-RHEL-CentOSStream-Oracle-7.39.0-19204.el9.x86_64.rpm' if ansible_distribution_major_version == '9' else 'falcon-sensor-RHEL-CentOS-Oracle8-7.39.0-19204.el8.x86_64.rpm' }}"
+            pkg_type: "yum"
+          when: ansible_os_family == 'RedHat'
+
+        - name: Determinar paquete para Ubuntu
+          set_fact:
+            installer_pkg: "falcon-sensor_Ubuntu16-18-20-22-24-7.39.0-19204_amd64.deb"
+            pkg_type: "apt"
+          when: ansible_distribution == 'Ubuntu'
+
+        - name: Determinar paquete para Debian
+          set_fact:
+            installer_pkg: "falcon-sensor_Debian9-10-11-12-13-7.39.0-19204_amd64.deb"
+            pkg_type: "apt"
+          when: ansible_distribution == 'Debian'
+
+        # 2. VERIFICACION DE EXISTENCIA
+        - name: Comprobar si falcon-sensor ya existe
+          stat:
+            path: /opt/CrowdStrike/falconctl
+          register: falconctl_bin
+
+        # 3. INSTALACION
+        - name: Copiar instalador al host remoto
+          copy:
+            src: "{{ local_pkg_dir }}/{{ installer_pkg }}"
+            dest: "/tmp/{{ installer_pkg }}"
+            mode: '0644'
+          when: not falconctl_bin.stat.exists and installer_pkg is defined
+
+        - name: Instalar paquete en SUSE (zypper)
+          zypper:
+            name: "/tmp/{{ installer_pkg }}"
+            state: present
+            disable_gpg_check: yes
+          when: not falconctl_bin.stat.exists and pkg_type == 'zypper'
+
+        - name: Instalar paquete en RHEL/Oracle/Rocky (yum)
+          yum:
+            name: "/tmp/{{ installer_pkg }}"
+            state: present
+            disable_gpg_check: yes
+          when: not falconctl_bin.stat.exists and pkg_type == 'yum'
+
+        - name: Instalar paquete en Debian/Ubuntu (apt)
+          apt:
+            deb: "/tmp/{{ installer_pkg }}"
+            state: present
+          when: not falconctl_bin.stat.exists and pkg_type == 'apt'
+
+        # 4. REGISTRO E INICIO
+        - name: Verificar CID configurado actualmente en CrowdStrike
+          ansible.builtin.command: /opt/CrowdStrike/falconctl -g --cid
+          register: falcon_current_cid
+          changed_when: false
+          failed_when: false
+
+        - name: Registrar CID y Tags de CrowdStrike (solo si no esta configurado)
+          ansible.builtin.command: >
+            /opt/CrowdStrike/falconctl -s
+            --cid="{{ falcon_cid }}"
+            --tags="{{ falcon_tags }}"
+          when: "'cid=' not in falcon_current_cid.stdout"
+          failed_when: false
+
+        - name: Asegurar que falcon-sensor este iniciado
+          service:
+            name: falcon-sensor
+            state: started
+            enabled: yes
+        # 5. OBTENER VERSION INSTALADA
+        - name: Obtener version del sensor
+          command: "/opt/CrowdStrike/falconctl -g --version"
+          register: falcon_version_output
+          changed_when: false
+
+        - name: Mapear variables de exito
+          set_fact:
+            install_status: "INSTALADO / ACTIVO"
+            falcon_ver: "{{ falcon_version_output.stdout }}"
+
+        - name: Eliminar paquete temporal
+          file:
+            path: "/tmp/{{ installer_pkg }}"
+            state: absent
+          when: installer_pkg is defined
+
+      rescue:
+        - name: Mapear fallo en rescue
+          set_fact:
+            install_status: "FALLO"
+            falcon_ver: "NO INSTALADO - ERROR"
+     
+      always:
+        - name: Registrar en el reporte local del controller
+          lineinfile:
+            path: "{{ report_path }}"
+            create: yes
+            line: >-
+              {{ ansible_hostname }} | {{ ansible_distribution }} {{ ansible_distribution_version }} | {{ install_status }} | {{ falcon_ver | default('Desconocido') }}
+          delegate_to: localhost
+          become: no

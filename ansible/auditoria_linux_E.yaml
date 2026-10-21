@@ -1,0 +1,103 @@
+---
+
+- name: Auditoria Forense - Archivos Maliciosos, Procesos Anomalos y Persistencia
+  hosts: linux_legacy
+  become: true
+  gather_facts: false
+  vars:
+    salida_dir: "{{ lookup('env', 'PWD') }}"
+    timestamp: "{{ lookup('pipe', 'date +%Y%m%d_%H%M%S') }}"
+    informe: "{{ salida_dir }}/auditoria_forense_{{ timestamp }}.txt"
+  tasks:
+    - name: 1. Buscar archivo sospechoso en filesystem local
+      ansible.builtin.shell: |
+        find / \
+          \( -path /proc -o -path /sys -o -path /dev -o -path /run \) -prune -o \
+          -type f \( -iname '*readme*gentle*' -o -iname '*gentlemen*.txt' \) -print 2>/dev/null
+      register: archivos_encontrados
+      changed_when: false
+      failed_when: false
+      async: 1800
+      poll: 10
+
+    - name: 2. Buscar procesos sospechosos en ejecucion
+      ansible.builtin.shell: |
+        ls -l /proc/*/exe 2>/dev/null | grep -E '/tmp|/dev/shm|/var/tmp|deleted$' | awk '{print $9, $10, $11}'
+      register: procesos_sospechosos
+      changed_when: false
+      failed_when: false
+
+    - name: 3. Auditar crontabs
+      ansible.builtin.shell: |
+        for u in $(cut -f1 -d: /etc/passwd); do
+          crontab -u "$u" -l 2>/dev/null | grep -v '^[[:space:]]*#' | grep -v '^[[:space:]]*$' | sed "s/^/[$u] /"
+        done
+        for f in /etc/cron.d/* /etc/crontab; do
+          if [ -f "$f" ]; then
+            grep -v '^[[:space:]]*#' "$f" 2>/dev/null | grep -v '^[[:space:]]*$' | sed "s|^|[$f] |"
+          fi
+        done
+      register: crontabs_audit
+      changed_when: false
+      failed_when: false
+
+    - name: 4. Listar servicios activos
+      ansible.builtin.shell: |
+        if command -v systemctl >/dev/null 2>&1; then
+          systemctl list-units --type=service --state=active --no-legend --no-pager --plain | awk '{print $1}'
+        elif command -v service >/dev/null 2>&1; then
+          service --status-all 2>&1 | grep '+' | awk '{print $NF}'
+        else
+          ps aux | awk '{print $11}' | sort -u
+        fi
+      register: servicios_activos
+      changed_when: false
+      failed_when: false
+
+    - name: 5. Generar informe consolidado
+      ansible.builtin.copy:
+        dest: "{{ informe }}"
+        mode: "0644"
+        content: |
+          REPORTE DE AUDITORIA FORENSE
+          Generado: {{ lookup('pipe', 'date "+%Y-%m-%d %H:%M:%S"') }}
+
+          {% for h in ansible_play_hosts %}
+          ---
+          SERVIDOR: {{ h }}
+          ---
+
+          Archivos IOC detectados: {{ hostvars[h].archivos_encontrados.stdout_lines | default([]) | length }}
+          {% for f in hostvars[h].archivos_encontrados.stdout_lines | default([]) %}
+            * {{ f }}
+          {% endfor %}
+
+          Procesos anomalos detectados: {{ hostvars[h].procesos_sospechosos.stdout_lines | default([]) | length }}
+          {% for p in hostvars[h].procesos_sospechosos.stdout_lines | default([]) %}
+            * {{ p }}
+          {% endfor %}
+
+          Persistencia (Cron activo):
+          {% if hostvars[h].crontabs_audit is defined and hostvars[h].crontabs_audit.stdout_lines | default([]) | length > 0 %}
+          {% for c in hostvars[h].crontabs_audit.stdout_lines %}
+            - {{ c }}
+          {% endfor %}
+          {% else %}
+            - Sin entradas de cron activas.
+          {% endif %}
+
+          Servicios activos: {{ hostvars[h].servicios_activos.stdout_lines | default([]) | length }}
+          {% for s in hostvars[h].servicios_activos.stdout_lines | default([]) %}
+            * {{ s }}
+          {% endfor %}
+
+          {% endfor %}
+      delegate_to: localhost
+      run_once: true
+      become: false
+
+    - name: 6. Mostrar ruta del informe
+      ansible.builtin.debug:
+        msg: "Informe generado: {{ informe }}"
+      run_once: true
+

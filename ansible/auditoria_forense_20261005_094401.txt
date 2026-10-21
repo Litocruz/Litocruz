@@ -1,0 +1,1244 @@
+======================================================================
+REPORTE DE AUDITORÍA FORENSE - SEGURIDAD Y RESPUESTA A INCIDENTES
+Generado: 2026-10-05 09:44:01
+======================================================================
+
+======================================================================
+[1] ALERTA DE ARCHIVOS MALICIOSOS (readme-gentlemen.txt)
+======================================================================
+                                            TOTAL: Cero archivos sospechosos encontrados.
+
+======================================================================
+[2] ALERTA DE PROCESOS SOSPECHOSOS (/tmp, /dev/shm, deleted)
+======================================================================
+                                        [ALERTA PROCESO ANÓMALO] -> Servidor: TARIF04
+  * /proc/126502/exe -> /usr/bin/ssh-agent;652fcc85
+  * /proc/126602/exe -> /usr/bin/ibus-daemon;652fcc85
+  * /proc/126606/exe -> /usr/libexec/ibus-dconf;652fcc85
+  * /proc/126608/exe -> /usr/libexec/ibus-x11;652fcc85
+  * /proc/126610/exe -> /usr/libexec/ibus-portal;652fcc85
+  * /proc/126910/exe -> /usr/bin/vmtoolsd;652fcc85
+  * /proc/127047/exe -> /usr/libexec/ibus-engine-simple;652fcc85
+  * /proc/1389/exe -> /usr/bin/python2.7;652fcc85
+          [ALERTA PROCESO ANÓMALO] -> Servidor: ENIGMA01DES
+  * /proc/530/exe -> /usr/bin/python3.9
+      
+======================================================================
+DETALLE POR SERVIDOR (CRONTABS Y SERVICIOS)
+======================================================================
+----------------------------------------------------------------------
+SERVIDOR: Auckland
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - Sin entradas de cron activas.
+
+Servicios activos: 0
+
+----------------------------------------------------------------------
+SERVIDOR: Barcelones
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - Sin entradas de cron activas.
+
+Servicios activos: 0
+
+----------------------------------------------------------------------
+SERVIDOR: CRD02
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - [/etc/cron.d/mdadm] PATH=/sbin:/usr/sbin:/bin:/usr/bin
+  - [/etc/cron.d/mdadm] 0 1 * * 0 root source /etc/sysconfig/mdadm; [ -n "$MDADM_CHECK_DURATION" -a -x /usr/share/mdadm/mdcheck -a $(date +\%d) -le 7 ] && /usr/share/mdadm/mdcheck --duration "$MDADM_CHECK_DURATION"
+  - [/etc/cron.d/mdadm] 0 1 * * 1-6 root source /etc/sysconfig/mdadm; [ -n "$MDADM_CHECK_DURATION" -a -x /usr/share/mdadm/mdcheck ] && /usr/share/mdadm/mdcheck --continue --duration "$MDADM_CHECK_DURATION"
+  - [/etc/crontab] SHELL=/bin/sh
+  - [/etc/crontab] PATH=/usr/bin:/usr/sbin:/sbin:/bin:/usr/lib/news/bin
+  - [/etc/crontab] MAILTO=root
+  - [/etc/crontab] -*/15 * * * *   root  test -x /usr/lib/cron/run-crons && /usr/lib/cron/run-crons >/dev/null 2>&1
+
+Servicios activos: 58
+  * accounts-daemon.service
+  * after-local.service
+  * apache2.service
+  * avahi-daemon.service
+  * bluetooth.service
+  * colord.service
+  * cron.service
+  * cups.service
+  * cycle.service
+  * dbus.service
+  * dm-event.service
+  * getty@tty1.service
+  * haveged.service
+  * irqbalance.service
+  * iscsi.service
+  * kmod-static-nodes.service
+  * localfs.service
+  * lvm2-lvmetad.service
+  * ModemManager.service
+  * mysql.service
+  * nscd.service
+  * ntpd.service
+  * polkit.service
+  * postfix.service
+  * rc-local.service
+  * rtkit-daemon.service
+  * snmpd.service
+  * sshd.service
+  * systemd-fsck-root.service
+  * systemd-fsck@dev-disk-by\x2duuid-44475bd6\x2de32b\x2d4214\x2d90e8\x2d82a4b2af101f.service
+  * systemd-fsck@dev-disk-by\x2duuid-54ee2d67\x2dd3ad\x2d4dad\x2d9e3b\x2d7a67257bc5af.service
+  * systemd-journald.service
+  * systemd-logind.service
+  * systemd-modules-load.service
+  * systemd-random-seed.service
+  * systemd-remount-fs.service
+  * systemd-sysctl.service
+  * systemd-tmpfiles-setup-dev.service
+  * systemd-tmpfiles-setup.service
+  * systemd-udev-root-symlink.service
+  * systemd-udev-settle.service
+  * systemd-udev-trigger.service
+  * systemd-udevd.service
+  * systemd-update-utmp.service
+  * systemd-user-sessions.service
+  * systemd-vconsole-setup.service
+  * udisks2.service
+  * upower.service
+  * user@0.service
+  * user@482.service
+  * wicked.service
+  * wickedd-auto4.service
+  * wickedd-dhcp4.service
+  * wickedd-dhcp6.service
+  * wickedd-nanny.service
+  * wickedd.service
+  * wpa_supplicant.service
+  * xinetd.service
+
+----------------------------------------------------------------------
+SERVIDOR: ENIGMA01
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - [root] 00 01 * * * /opt/materiales/rotado_log_materiales.sh
+  - [postgres] 00 23 * * * /opt/backups/postgres/script/backup.sh > /opt/backups/postgres/backup.log 2>&1
+  - [postgres] 00 21 * * * /opt/backups/postgres/script/script_diario.sh
+  - [postgres] 05 21 * * * /opt/backups/postgres/script/refresh.sh
+  - [postgres] 00 20 * * * /opt/backups/postgres/script/diaria_operacion_cancelado.sh
+  - [postgres] 30 7 * * * psql -d pro_cis_santpau_db -c "SELECT * FROM actualizar_y_comparar_telefonos();" > /dev/null 2>&1
+  - [/etc/cron.d/php] 09,39 *     * * *     root   [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi
+  - [/etc/cron.d/sysstat] PATH=/usr/lib/sysstat:/usr/sbin:/usr/sbin:/usr/bin:/sbin:/bin
+  - [/etc/cron.d/sysstat] 5-55/10 * * * * root command -v debian-sa1 > /dev/null && debian-sa1 1 1
+  - [/etc/cron.d/sysstat] 59 23 * * * root command -v debian-sa1 > /dev/null && debian-sa1 60 2
+  - [/etc/crontab] SHELL=/bin/sh
+  - [/etc/crontab] PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/crontab] 17 *	* * *	root    cd / && run-parts --report /etc/cron.hourly
+  - [/etc/crontab] 25 6	* * *	root	test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.daily )
+  - [/etc/crontab] 47 6	* * 7	root	test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.weekly )
+  - [/etc/crontab] 52 6	1 * *	root	test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.monthly )
+
+Servicios activos: 48
+  * apache2.service
+  * apparmor.service
+  * auditd.service
+  * console-setup.service
+  * cron.service
+  * dbus.service
+  * ds_agent.service
+  * elasticsearch.service
+  * getty@tty1.service
+  * ifupdown-pre.service
+  * keyboard-setup.service
+  * kibana.service
+  * kmod-static-nodes.service
+  * logstash.service
+  * nagios-nrpe-server.service
+  * networking.service
+  * nmbd.service
+  * ntp.service
+  * open-vm-tools.service
+  * polkit.service
+  * postgresql-12.service
+  * rsyslog.service
+  * smbd.service
+  * snmpd.service
+  * ssh.service
+  * sysstat.service
+  * systemd-journal-flush.service
+  * systemd-journald.service
+  * systemd-logind.service
+  * systemd-modules-load.service
+  * systemd-networkd.service
+  * systemd-random-seed.service
+  * systemd-remount-fs.service
+  * systemd-sysctl.service
+  * systemd-sysusers.service
+  * systemd-tmpfiles-setup-dev.service
+  * systemd-tmpfiles-setup.service
+  * systemd-udev-trigger.service
+  * systemd-udevd.service
+  * systemd-update-utmp.service
+  * systemd-user-sessions.service
+  * tomcat.service
+  * unattended-upgrades.service
+  * user-runtime-dir@0.service
+  * user-runtime-dir@1000.service
+  * user@0.service
+  * user@1000.service
+  * vgauth.service
+
+----------------------------------------------------------------------
+SERVIDOR: ESTIMTRACK01
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - [root] 0 7 * * 1-5 /home/estimtrack/scripts/backup
+  - [estimtrack] * * * * * cd /opt/apps/reports_back/1.0.2/ && php artisan schedule:run >> /dev/null 2>&1
+  - [estimtrack] * * * * * cd /opt/apps/track_core_back/1.0.251/ && php artisan schedule:run >> /dev/null 2>&1
+  - [estimtrack] * * * * * cd /opt/apps/track_santpau_back/1.0.24/ && php artisan schedule:run >> /dev/null 2>&1
+  - [estimtrack] 30 23 * * * /home/estimtrack/clear_stuck_processes.sh >> /dev/null 2>&1
+  - [/etc/cron.d/0hourly] SHELL=/bin/bash
+  - [/etc/cron.d/0hourly] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/cron.d/0hourly] MAILTO=root
+  - [/etc/cron.d/0hourly] 01 * * * * root run-parts /etc/cron.hourly
+  - [/etc/cron.d/sysstat] */10 * * * * root /usr/lib64/sa/sa1 1 1
+  - [/etc/cron.d/sysstat] 53 23 * * * root /usr/lib64/sa/sa2 -A
+  - [/etc/crontab] SHELL=/bin/bash
+  - [/etc/crontab] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/crontab] MAILTO=root
+
+Servicios activos: 45
+  * auditd.service
+  * crond.service
+  * dbus.service
+  * ds_agent.service
+  * getty@tty1.service
+  * httpd.service
+  * irqbalance.service
+  * kdump.service
+  * kmod-static-nodes.service
+  * lvm2-lvmetad.service
+  * lvm2-monitor.service
+  * lvm2-pvscan@8:16.service
+  * lvm2-pvscan@8:2.service
+  * lvm2-pvscan@8:32.service
+  * mysql.server.service
+  * network.service
+  * NetworkManager-wait-online.service
+  * NetworkManager.service
+  * nrpe.service
+  * ntpd.service
+  * polkit.service
+  * rhel-dmesg.service
+  * rhel-domainname.service
+  * rhel-import-state.service
+  * rhel-readonly.service
+  * rsyslog.service
+  * sshd.service
+  * systemd-ask-password-wall.service
+  * systemd-journal-flush.service
+  * systemd-journald.service
+  * systemd-logind.service
+  * systemd-modules-load.service
+  * systemd-random-seed.service
+  * systemd-remount-fs.service
+  * systemd-sysctl.service
+  * systemd-tmpfiles-setup-dev.service
+  * systemd-tmpfiles-setup.service
+  * systemd-udev-trigger.service
+  * systemd-udevd.service
+  * systemd-update-utmp.service
+  * systemd-user-sessions.service
+  * systemd-vconsole-setup.service
+  * tuned.service
+  * vgauthd.service
+  * vmtoolsd.service
+
+----------------------------------------------------------------------
+SERVIDOR: GESTPRJ01
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - [root] 00 23 * * * /root/DUMPS_GPLANS/DUMP_GPLANS.sh
+  - [root] 00 01 * * * /var/www/html/gplans/processos/CALCUL_ASSTMP.sh
+  - [/etc/cron.d/0hourly] SHELL=/bin/bash
+  - [/etc/cron.d/0hourly] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/cron.d/0hourly] MAILTO=root
+  - [/etc/cron.d/0hourly] 01 * * * * root run-parts /etc/cron.hourly
+  - [/etc/crontab] SHELL=/bin/bash
+  - [/etc/crontab] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/crontab] MAILTO=root
+
+Servicios activos: 44
+  * auditd.service
+  * crond.service
+  * dbus.service
+  * ds_agent.service
+  * getty@tty1.service
+  * httpd.service
+  * irqbalance.service
+  * kdump.service
+  * kmod-static-nodes.service
+  * lvm2-lvmetad.service
+  * lvm2-monitor.service
+  * lvm2-pvscan@8:17.service
+  * lvm2-pvscan@8:3.service
+  * mysqld.service
+  * network.service
+  * NetworkManager.service
+  * nrpe.service
+  * polkit.service
+  * postfix.service
+  * rhel-dmesg.service
+  * rhel-import-state.service
+  * rhel-readonly.service
+  * rhnsd.service
+  * rhsmcertd.service
+  * rsyslog.service
+  * sshd.service
+  * systemd-journal-flush.service
+  * systemd-journald.service
+  * systemd-logind.service
+  * systemd-modules-load.service
+  * systemd-random-seed.service
+  * systemd-remount-fs.service
+  * systemd-sysctl.service
+  * systemd-tmpfiles-setup-dev.service
+  * systemd-tmpfiles-setup.service
+  * systemd-udev-trigger.service
+  * systemd-udevd.service
+  * systemd-update-utmp.service
+  * systemd-user-sessions.service
+  * systemd-vconsole-setup.service
+  * tuned.service
+  * vgauthd.service
+  * vmtoolsd.service
+  * wpa_supplicant.service
+
+----------------------------------------------------------------------
+SERVIDOR: GestionLogs
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - [root] 55 21 * * * /scripts/ironport2.sh
+  - [root] 59 23 * * * /scripts/backupconfigfw.sh
+  - [root] 30 7 * * 1 /scripts/operacio/operacio.sh
+  - [root] 30 7 1 * * /scripts/operacio/operacio-1.sh
+  - [root] 30 7 1 * * /scripts/operacio/sistemes-1.sh
+  - [root] 30 7 5 * * /scripts/operacio/sistemes-5.sh
+  - [root] 30 7 15 * * /scripts/operacio/sistemes-15.sh
+  - [root] 30 7 15 * * /scripts/operacio/operacio-15.sh
+  - [root] 30 7 2 1 * /scripts/operacio/operacio-anual.sh
+  - [root] 30 7 15 * * /scripts/operacio/tecnics-15.sh
+  - [root] 30 7 * * 5 /scripts/operacio/tecnics.sh
+  - [root] 30 7 1 * * /scripts/operacio/helpdesk.sh
+  - [root] 00 1 * * * /scripts/borrado.sh
+  - [/etc/cron.d/novell.com-suse_register] 19 11 01 * * root /usr/lib/suseRegister/bin/cron_suse_register
+  - [/etc/crontab] SHELL=/bin/sh
+  - [/etc/crontab] PATH=/usr/bin:/usr/sbin:/sbin:/bin:/usr/lib/news/bin
+  - [/etc/crontab] MAILTO=root
+  - [/etc/crontab] -*/15 * * * *   root  test -x /usr/lib/cron/run-crons && /usr/lib/cron/run-crons >/dev/null 2>&1
+
+Servicios activos: 0
+
+----------------------------------------------------------------------
+SERVIDOR: Intranet01
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - Sin entradas de cron activas.
+
+Servicios activos: 0
+
+----------------------------------------------------------------------
+SERVIDOR: Intranet02
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - Sin entradas de cron activas.
+
+Servicios activos: 0
+
+----------------------------------------------------------------------
+SERVIDOR: JUMPBOXEDR01
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - [/etc/cron.d/0hourly] SHELL=/bin/bash
+  - [/etc/cron.d/0hourly] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/cron.d/0hourly] MAILTO=root
+  - [/etc/cron.d/0hourly] 01 * * * * root run-parts /etc/cron.hourly
+  - [/etc/crontab] SHELL=/bin/bash
+  - [/etc/crontab] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/crontab] MAILTO=root
+
+Servicios activos: 37
+  * auditd.service
+  * chronyd.service
+  * core.service
+  * crond.service
+  * dbus.service
+  * ds_agent.service
+  * firewalld.service
+  * getty@tty1.service
+  * irqbalance.service
+  * kmod-static-nodes.service
+  * network.service
+  * NetworkManager-wait-online.service
+  * NetworkManager.service
+  * nrpe.service
+  * polkit.service
+  * postfix.service
+  * rc-local.service
+  * rhel-dmesg.service
+  * rhel-domainname.service
+  * rhel-import-state.service
+  * rhel-readonly.service
+  * rsyslog.service
+  * sshd.service
+  * systemd-journal-flush.service
+  * systemd-journald.service
+  * systemd-logind.service
+  * systemd-random-seed.service
+  * systemd-remount-fs.service
+  * systemd-sysctl.service
+  * systemd-tmpfiles-setup-dev.service
+  * systemd-tmpfiles-setup.service
+  * systemd-udev-trigger.service
+  * systemd-udevd.service
+  * systemd-update-utmp.service
+  * systemd-user-sessions.service
+  * systemd-vconsole-setup.service
+  * tuned.service
+
+----------------------------------------------------------------------
+SERVIDOR: NAGIOS01
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - [root] */10 * * * *	/usr/local/sbin/api-sniffer.sh > /dev/null 2>&1
+  - [root] 0 9 1 * * cd /root && /usr/bin/python3 nagios_alerts_export.py >> /var/log/nagios_alerts_export.log 2>&1
+  - [nagios] */15 * * * * /usr/local/nagios/warning/warning.sh
+  - [/etc/cron.d/0hourly] SHELL=/bin/bash
+  - [/etc/cron.d/0hourly] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/cron.d/0hourly] MAILTO=root
+  - [/etc/cron.d/0hourly] 01 * * * * root run-parts /etc/cron.hourly
+  - [/etc/cron.d/pcp-pmie] 08     0  *  *  *  pcp  /usr/libexec/pcp/bin/pmie_daily -X xz -x 3
+  - [/etc/cron.d/pcp-pmie] 28,58  *  *  *  *  pcp  /usr/libexec/pcp/bin/pmie_check -C
+  - [/etc/cron.d/pcp-pmlogger] 10     0  *  *  *  pcp  /usr/libexec/pcp/bin/pmlogger_daily
+  - [/etc/cron.d/pcp-pmlogger] 30     *  *  *  *  pcp  /usr/libexec/pcp/bin/pmlogger_daily -p
+  - [/etc/cron.d/pcp-pmlogger] 25,55  *  *  *  *  pcp  /usr/libexec/pcp/bin/pmlogger_check -C
+  - [/etc/cron.d/sysstat] */10 * * * * root /usr/lib64/sa/sa1 1 1
+  - [/etc/cron.d/sysstat] 53 23 * * * root /usr/lib64/sa/sa2 -A
+  - [/etc/crontab] SHELL=/bin/bash
+  - [/etc/crontab] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/crontab] MAILTO=root
+
+Servicios activos: 64
+  * auditd.service
+  * crond.service
+  * dbus.service
+  * ds_agent.service
+  * firewalld.service
+  * getty@tty1.service
+  * grafana-server.service
+  * httpd.service
+  * influxdb.service
+  * ipmi.service
+  * irqbalance.service
+  * kdump.service
+  * kmod-static-nodes.service
+  * lvm2-lvmetad.service
+  * lvm2-monitor.service
+  * lvm2-pvscan@8:17.service
+  * lvm2-pvscan@8:18.service
+  * lvm2-pvscan@8:2.service
+  * lvm2-pvscan@8:3.service
+  * lvm2-pvscan@8:33.service
+  * lvm2-pvscan@8:34.service
+  * lvm2-pvscan@8:48.service
+  * lvm2-pvscan@8:65.service
+  * lvm2-pvscan@8:81.service
+  * mysqld.service
+  * nagflux.service
+  * nagios.service
+  * ncpa.service
+  * network.service
+  * NetworkManager-wait-online.service
+  * NetworkManager.service
+  * nrpe.service
+  * ntpd.service
+  * polkit.service
+  * postfix.service
+  * rhel-dmesg.service
+  * rhel-domainname.service
+  * rhel-import-state.service
+  * rhel-readonly.service
+  * rsyslog.service
+  * snmptrapd.service
+  * snmptt.service
+  * sshd.service
+  * sysstat.service
+  * systemd-fsck-root.service
+  * systemd-fsck@dev-disk-by\x2duuid-ece705dc\x2d39f7\x2d4dbe\x2dbc28\x2dc475dd2df516.service
+  * systemd-fsck@dev-mapper-nagios\x2dusr_local.service
+  * systemd-fsck@dev-mapper-nagios\x2dvar_lib.service
+  * systemd-journal-flush.service
+  * systemd-journald.service
+  * systemd-logind.service
+  * systemd-random-seed.service
+  * systemd-remount-fs.service
+  * systemd-sysctl.service
+  * systemd-tmpfiles-setup-dev.service
+  * systemd-tmpfiles-setup.service
+  * systemd-udev-trigger.service
+  * systemd-udevd.service
+  * systemd-update-utmp.service
+  * systemd-user-sessions.service
+  * systemd-vconsole-setup.service
+  * tuned.service
+  * vgauthd.service
+  * vmtoolsd.service
+
+----------------------------------------------------------------------
+SERVIDOR: PETITSACASA01
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - [/etc/cron.d/novell.com-suse_register] 35 13 21 * * root /usr/lib/suseRegister/bin/cron_suse_register
+  - [/etc/crontab] SHELL=/bin/sh
+  - [/etc/crontab] PATH=/usr/bin:/usr/sbin:/sbin:/bin:/usr/lib/news/bin
+  - [/etc/crontab] MAILTO=root
+  - [/etc/crontab] -*/15 * * * *   root  test -x /usr/lib/cron/run-crons && /usr/lib/cron/run-crons >/dev/null 2>&1
+
+Servicios activos: 0
+
+----------------------------------------------------------------------
+SERVIDOR: PETITSACASA02
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - [root] 0 23 * * 1-7 /Backup/backup.sh
+  - [/etc/cron.d/novell.com-suse_register] 31 13 21 * * root /usr/lib/suseRegister/bin/cron_suse_register
+  - [/etc/cron.d/salt-minion] -* * * * * root /usr/bin/salt-daemon-watcher --with-init
+  - [/etc/crontab] SHELL=/bin/sh
+  - [/etc/crontab] PATH=/usr/bin:/usr/sbin:/sbin:/bin:/usr/lib/news/bin
+  - [/etc/crontab] MAILTO=root
+  - [/etc/crontab] -*/15 * * * *   root  test -x /usr/lib/cron/run-crons && /usr/lib/cron/run-crons >/dev/null 2>&1
+
+Servicios activos: 0
+
+----------------------------------------------------------------------
+SERVIDOR: PYXISGR01
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - [/etc/cron.d/0hourly] SHELL=/bin/bash
+  - [/etc/cron.d/0hourly] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/cron.d/0hourly] MAILTO=root
+  - [/etc/cron.d/0hourly] 01 * * * * root run-parts /etc/cron.hourly
+  - [/etc/crontab] SHELL=/bin/bash
+  - [/etc/crontab] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/crontab] MAILTO=root
+
+Servicios activos: 56
+  * auditd.service
+  * autofs.service
+  * collectd.service
+  * crond.service
+  * dbus.service
+  * ds_agent.service
+  * getty@tty1.service
+  * httpd.service
+  * irqbalance.service
+  * jexec.service
+  * kdump.service
+  * kmod-static-nodes.service
+  * lvm2-lvmetad.service
+  * lvm2-monitor.service
+  * lvm2-pvscan@253:0.service
+  * mirth.service
+  * NetworkManager-wait-online.service
+  * NetworkManager.service
+  * nginx.service
+  * nrpe.service
+  * ntpd.service
+  * ntpdate.service
+  * polkit.service
+  * postfix.service
+  * postgresql-9.6.service
+  * rhel-dmesg.service
+  * rhel-domainname.service
+  * rhel-import-state.service
+  * rhel-readonly.service
+  * rsyslog.service
+  * smb.service
+  * sshd.service
+  * systemd-cryptsetup@cryptdata.service
+  * systemd-fsck-root.service
+  * systemd-fsck@dev-disk-by\x2duuid-4b437262\x2d68ee\x2d4fef\x2d9d73\x2d21fff7c21a46.service
+  * systemd-fsck@dev-disk-by\x2duuid-861ff193\x2d3bc2\x2d48b0\x2d9604\x2da43bc3cbd5d2.service
+  * systemd-fsck@dev-disk-by\x2duuid-c451d3f5\x2d6bb8\x2d459d\x2db847\x2dc24236ea2ba0.service
+  * systemd-journal-flush.service
+  * systemd-journald.service
+  * systemd-logind.service
+  * systemd-modules-load.service
+  * systemd-random-seed.service
+  * systemd-remount-fs.service
+  * systemd-sysctl.service
+  * systemd-tmpfiles-setup-dev.service
+  * systemd-tmpfiles-setup.service
+  * systemd-udev-trigger.service
+  * systemd-udevd.service
+  * systemd-update-utmp.service
+  * systemd-user-sessions.service
+  * systemd-vconsole-setup.service
+  * tomcat.service
+  * tuned.service
+  * vmtoolsd.service
+  * vsftpd.service
+  * webmin.service
+
+----------------------------------------------------------------------
+SERVIDOR: QUENDAANBLICK
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - [/etc/cron.d/0hourly] SHELL=/bin/bash
+  - [/etc/cron.d/0hourly] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/cron.d/0hourly] MAILTO=root
+  - [/etc/cron.d/0hourly] 01 * * * * root run-parts /etc/cron.hourly
+  - [/etc/cron.d/atop] 0 0 * * * root systemctl try-restart atop
+  - [/etc/cron.d/raid-check] 0 1 * * Sun root /usr/sbin/raid-check
+  - [/etc/cron.d/sysstat] */10 * * * * root /usr/lib64/sa/sa1 1 1
+  - [/etc/cron.d/sysstat] 53 23 * * * root /usr/lib64/sa/sa2 -A
+  - [/etc/crontab] SHELL=/bin/bash
+  - [/etc/crontab] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/crontab] MAILTO=root
+  - [/etc/crontab] 00 5 * * * root /opt/plexus/scripts/dbBackup.sh
+  - [/etc/crontab] 00 3 * * * root /opt/plexus/scripts/deletelogs.sh 
+  - [/etc/crontab] 00 00 * * * root squid -k rotate
+
+Servicios activos: 49
+  * auditd.service
+  * blk-availability.service
+  * chronyd.service
+  * crond.service
+  * dbus.service
+  * ds_agent.service
+  * getty@tty1.service
+  * irqbalance.service
+  * iscsi-shutdown.service
+  * jexec.service
+  * kmod-static-nodes.service
+  * lvm2-lvmetad.service
+  * lvm2-monitor.service
+  * lvm2-pvscan@8:2.service
+  * lvm2-pvscan@8:3.service
+  * network.service
+  * NetworkManager-wait-online.service
+  * NetworkManager.service
+  * nrpe.service
+  * oracle-xe.service
+  * polkit.service
+  * postgresql-12.service
+  * rhel-dmesg.service
+  * rhel-domainname.service
+  * rhel-import-state.service
+  * rhel-readonly.service
+  * rpcbind.service
+  * rsyncd.service
+  * rsyslog.service
+  * soheadless.service
+  * sshd.service
+  * sysstat.service
+  * systemd-journal-flush.service
+  * systemd-journald.service
+  * systemd-logind.service
+  * systemd-random-seed.service
+  * systemd-remount-fs.service
+  * systemd-sysctl.service
+  * systemd-tmpfiles-setup-dev.service
+  * systemd-tmpfiles-setup.service
+  * systemd-udev-trigger.service
+  * systemd-udevd.service
+  * systemd-update-utmp.service
+  * systemd-user-sessions.service
+  * systemd-vconsole-setup.service
+  * tomcat.service
+  * tuned.service
+  * vgauthd.service
+  * vmtoolsd.service
+
+----------------------------------------------------------------------
+SERVIDOR: SMOVIL03
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - [/etc/cron.d/zenloadbalancer] */5 * * * *	root	/usr/local/zenloadbalancer/app/zenrrd/zenrrd.pl &>/dev/null
+  - [/etc/cron.d/zenloadbalancer] */10  * * * * 	root	/usr/local/zenloadbalancer/app/zenntp/zenntp.pl &>/dev/null
+  - [/etc/crontab] SHELL=/bin/sh
+  - [/etc/crontab] PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/crontab] 17 *	* * *	root    cd / && run-parts --report /etc/cron.hourly
+  - [/etc/crontab] 25 6	* * *	root	test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.daily )
+  - [/etc/crontab] 47 6	* * 7	root	test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.weekly )
+  - [/etc/crontab] 52 6	1 * *	root	test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.monthly )
+
+Servicios activos: 29
+  * acpid.service
+  * console-setup.service
+  * cron.service
+  * dbus.service
+  * getty@tty1.service
+  * kbd.service
+  * keyboard-setup.service
+  * kmod-static-nodes.service
+  * networking.service
+  * pound.service
+  * rc-local.service
+  * rsyslog.service
+  * ssh.service
+  * systemd-journald.service
+  * systemd-logind.service
+  * systemd-modules-load.service
+  * systemd-random-seed.service
+  * systemd-remount-fs.service
+  * systemd-setup-dgram-qlen.service
+  * systemd-sysctl.service
+  * systemd-tmpfiles-setup-dev.service
+  * systemd-tmpfiles-setup.service
+  * systemd-udev-trigger.service
+  * systemd-udevd.service
+  * systemd-update-utmp.service
+  * systemd-user-sessions.service
+  * udev-finish.service
+  * vmware-tools.service
+  * zenloadbalancer.service
+
+----------------------------------------------------------------------
+SERVIDOR: STOR2RRD01
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - [root] */10 * * * * /usr/sbin/sendmail -q > /var/tmp/sendmail.log 2>&1
+  - [root] 00 23 27 * * /home/servicedesk/informe_HSP/GetInfo_HSP_switch_storage_V3.bash
+  - [root] 00 01 28 * * /home/servicedesk/informe_HSP/enviamail.sh > /dev/null 2>&1
+  - [lpar2rrd] */20 * * * * /home/lpar2rrd/lpar2rrd/load.sh > /home/lpar2rrd/lpar2rrd/logs/load.out 2>&1
+  - [lpar2rrd] */5 * * * * . /home/lpar2rrd/lpar2rrd/etc/lpar2rrd.cfg; /usr/bin/perl /opt/lpar2rrd-agent/lpar2rrd-agent.pl -c localhost > /var/tmp/lpar2rrd-agent-hmc.out 2>/var/tmp/lpar2rrd-agent-hmc.err 
+  - [lpar2rrd] */20 * * * * /home/lpar2rrd/stor2rrd/load.sh > /home/lpar2rrd/stor2rrd/logs/load.out 2>&1
+  - [lpar2rrd] */5 * * * * /home/lpar2rrd/stor2rrd/load_ds8perf.sh > /home/lpar2rrd/stor2rrd/load_ds8perf.out 2>&1
+  - [lpar2rrd] */5 * * * * /home/lpar2rrd/stor2rrd/load_svcperf.sh > /home/lpar2rrd/stor2rrd/load_svcperf.out 2>&1
+  - [lpar2rrd] */5 * * * * /home/lpar2rrd/stor2rrd/load_ds5perf.sh > /home/lpar2rrd/stor2rrd/load_ds5perf.out 2>&1
+  - [lpar2rrd] */10 * * * * /home/lpar2rrd/stor2rrd/load_xivperf.sh > /home/lpar2rrd/stor2rrd/load_xivperf.out 2>&1
+  - [lpar2rrd] */5 * * * * /home/lpar2rrd/stor2rrd/load_husperf.sh > /home/lpar2rrd/stor2rrd/load_husperf.out 2>&1
+  - [lpar2rrd] */5 * * * * /home/lpar2rrd/stor2rrd/load_3parperf.sh > /home/lpar2rrd/stor2rrd/load_3parperf.out 2>&1
+  - [lpar2rrd] */5 * * * * /home/lpar2rrd/stor2rrd/load_netappperf.sh > /home/lpar2rrd/stor2rrd/load_netappperf.out 2>&1
+  - [lpar2rrd] */5 * * * * /home/lpar2rrd/stor2rrd/load_vspgperf.sh > /home/lpar2rrd/stor2rrd/load_vspgperf.out 2>&1
+  - [lpar2rrd] */5 * * * * /home/stor2rrd/stor2rrd/load_vnxperf.sh > /home/stor2rrd/stor2rrd/load_vnxperf.out 2>&1
+  - [lpar2rrd] */5 * * * * /home/stor2rrd/stor2rrd/load_vnxfperf.sh > /home/stor2rrd/stor2rrd/load_vnxfperf.out 2>&1
+  - [lpar2rrd] */5 * * * * /home/stor2rrd/stor2rrd/load_vnxeperf.sh > /home/stor2rrd/stor2rrd/load_vnxeperf.out 2>&1
+  - [lpar2rrd] */5 * * * * /home/stor2rrd/stor2rrd/load_unityperf.sh > /home/stor2rrd/stor2rrd/load_unityperf.out 2>&1
+  - [lpar2rrd] * * * * * /home/lpar2rrd/stor2rrd/load_sanperf.sh >/home/lpar2rrd/stor2rrd/logs/load_sanperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_vmaxperf.sh > /home/stor2rrd/stor2rrd/load_vmaxperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_dothillperf.sh > /home/stor2rrd/stor2rrd/load_dothillperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_compellentperf.sh > /home/stor2rrd/stor2rrd/load_compellentperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_oceanstorperf.sh > /home/stor2rrd/stor2rrd/load_oceanstorperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_vplexperf.sh > /home/stor2rrd/stor2rrd/load_vplexperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_infiniboxperf.sh > /home/stor2rrd/stor2rrd/load_infiniboxperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_nimbleperf.sh  > /home/stor2rrd/stor2rrd/load_nimbleperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_datadomainperf.sh > /home/stor2rrd/stor2rrd/load_datadomainperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_eternusperf.sh > /home/stor2rrd/stor2rrd/load_eternusperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_isilonperf.sh > /home/stor2rrd/stor2rrd/load_isilonperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_pureperf.sh > /home/stor2rrd/stor2rrd/load_pureperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_purebladeperf.sh > /home/stor2rrd/stor2rrd/load_purebladeperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_datacoreperf.sh > /home/stor2rrd/stor2rrd/load_datacoreperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_xtremioperf.sh > /home/stor2rrd/stor2rrd/load_xtremioperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_storeonceperf.sh > /home/stor2rrd/stor2rrd/load_storeonceperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_storevirtualperf.sh > /home/stor2rrd/stor2rrd/load_storevirtualperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_cephperf.sh > /home/stor2rrd/stor2rrd/load_cephperf.out 2>&1
+  - [lpar2rrd] 0,10,20,30,40,50 * * * * /home/stor2rrd/stor2rrd/load_bnaperf.sh >/home/stor2rrd/stor2rrd/logs/load_bnaperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/lpar2rrd/stor2rrd/load_lanperf.sh >/home/lpar2rrd/stor2rrd/logs/load_lanperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_hnasperf.sh > /home/stor2rrd/stor2rrd/load_hnasperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_oraclezfsperf.sh > /home/stor2rrd/stor2rrd/load_oraclezfsperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_freenasperf.sh > /home/stor2rrd/stor2rrd/load_freenasperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_ecsperf.sh > /home/stor2rrd/stor2rrd/load_ecsperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_solidfireperf.sh > /home/stor2rrd/stor2rrd/load_solidfireperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_falconstorperf.sh > /home/stor2rrd/stor2rrd/load_falconstorperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_qnapperf.sh > /home/stor2rrd/stor2rrd/load_qnapperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_synologyperf.sh > /home/stor2rrd/stor2rrd/load_synologyperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_hcpperf.sh > /home/stor2rrd/stor2rrd/load_hcpperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_raidixperf.sh > /home/stor2rrd/stor2rrd/load_raidixperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_qumuloperf.sh > /home/stor2rrd/stor2rrd/load_qumuloperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_storagegridperf.sh > /home/stor2rrd/stor2rrd/load_storagegridperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_macrosanperf.sh > /home/stor2rrd/stor2rrd/load_macrosanperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_equallogicperf.sh > /home/stor2rrd/stor2rrd/load_equallogicperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_netbackupperf.sh > /home/stor2rrd/stor2rrd/load_netbackupperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_infiniguardperf.sh > /home/stor2rrd/stor2rrd/load_infiniguardperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_powerstoreperf.sh > /home/stor2rrd/stor2rrd/load_powerstoreperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_gpfsperf.sh > /home/stor2rrd/stor2rrd/load_gpfsperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_powerflexperf.sh > /home/stor2rrd/stor2rrd/load_powerflexperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_rubrikperf.sh > /home/stor2rrd/stor2rrd/load_rubrikperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_vtrakperf.sh > /home/stor2rrd/stor2rrd/load_vtrakperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_infortrendperf.sh > /home/stor2rrd/stor2rrd/load_infortrendperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_ibmcossperf.sh > /home/stor2rrd/stor2rrd/load_ibmcossperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_sannavperf.sh > /home/stor2rrd/stor2rrd/load_sannavperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_oceanstornasperf.sh > /home/stor2rrd/stor2rrd/load_oceanstornasperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_cohesityperf.sh > /home/stor2rrd/stor2rrd/load_cohesityperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_oceanstorpacificperf.sh > /home/stor2rrd/stor2rrd/load_oceanstorpacificperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_metronodeperf.sh > /home/stor2rrd/stor2rrd/load_metronodeperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_oceanstorpacificnasperf.sh > /home/stor2rrd/stor2rrd/load_oceanstorpacificnasperf.out 2>&1
+  - [lpar2rrd] 0,5,10,15,20,25,30,35,40,45,50,55 * * * * /home/stor2rrd/stor2rrd/load_exascalerperf.sh > /home/stor2rrd/stor2rrd/load_exascalerperf.out 2>&1
+  - [/etc/cron.d/0hourly] SHELL=/bin/bash
+  - [/etc/cron.d/0hourly] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/cron.d/0hourly] MAILTO=root
+  - [/etc/cron.d/0hourly] 01 * * * * root run-parts /etc/cron.hourly
+  - [/etc/cron.d/raid-check] 0 1 * * Sun root /usr/sbin/raid-check
+  - [/etc/cron.d/sysstat] */10 * * * * root /usr/lib64/sa/sa1 1 1
+  - [/etc/cron.d/sysstat] 53 23 * * * root /usr/lib64/sa/sa2 -A
+  - [/etc/crontab] SHELL=/bin/bash
+  - [/etc/crontab] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/crontab] MAILTO=root
+
+Servicios activos: 43
+  * auditd.service
+  * chronyd.service
+  * crond.service
+  * dbus.service
+  * ds_agent.service
+  * getty@tty1.service
+  * httpd.service
+  * irqbalance.service
+  * kdump.service
+  * kmod-static-nodes.service
+  * libstoragemgmt.service
+  * lvm2-lvmetad.service
+  * lvm2-monitor.service
+  * lvm2-pvscan@8:2.service
+  * network.service
+  * NetworkManager.service
+  * polkit.service
+  * postfix.service
+  * rc-local.service
+  * rhel-dmesg.service
+  * rhel-import-state.service
+  * rhel-readonly.service
+  * rsyslog.service
+  * sshd.service
+  * sysstat.service
+  * systemd-journal-flush.service
+  * systemd-journald.service
+  * systemd-logind.service
+  * systemd-modules-load.service
+  * systemd-random-seed.service
+  * systemd-remount-fs.service
+  * systemd-sysctl.service
+  * systemd-tmpfiles-setup-dev.service
+  * systemd-tmpfiles-setup.service
+  * systemd-udev-settle.service
+  * systemd-udev-trigger.service
+  * systemd-udevd.service
+  * systemd-update-utmp.service
+  * systemd-user-sessions.service
+  * systemd-vconsole-setup.service
+  * vgauthd.service
+  * vmtoolsd.service
+  * wpa_supplicant.service
+
+----------------------------------------------------------------------
+SERVIDOR: TARIF04
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 8 detectados.
+
+Persistencia (Cron activo):
+  - [root] 0 1 * * * /usr/bin/sh /data/ETL/comprime.sh >> /data/procesamiento/comprime_log/crontab_comprime.log
+  - [root] 0 1 * * * rm -f /data/sftp/servibercdr_cisco/upload/cmr*
+  - [root] */30 * * * * mv /data/sftp/servibercdr_cisco/upload/cdr* /data/procesamiento/entrada_pre/ && chown -R procesamiento:procesamiento /data/procesamiento/
+  - [root] 0 */2 * * * /usr/bin/sh /data/procesamiento/PlanificadorInformes/PlanificadorInformes/PlanificadorInformes_run.sh >> /data/procesamiento/crontab_planificador.log
+  - [root] 0 10 1 * * /usr/bin/sh /data/ETL/RS_MultiSQL_3.0/RS_MultiSQL/RS_MultiSQL_run.sh >> /data/ETL/RS_MultiSQL_3.0/logs/crontab_generacion_informe.log && /usr/bin/sh /data/ETL/RS_MultiSQL_3.0/entrada_informe/mixer.sh /data/ETL/RS_MultiSQL_3.0/entrada_informe/cabeceras.csv /data/ETL/RS_MultiSQL_3.0/salida_SQL/*.csv && /usr/bin/mv /data/ETL/RS_MultiSQL_3.0/salida_SQL/*.csv /data/ETL/RS_MultiSQL_3.0/Historico/ && /usr/bin/sh /data/ETL/RS_MultiSQL_3.0/entrada_informe/subida_sftp_santpau.sh >> /data/ETL/RS_MultiSQL_3.0/logs/subida_sftp.log && /usr/bin/mv /data/ETL/RS_MultiSQL_3.0/Salida_informe_mezclado/*.csv /data/ETL/RS_MultiSQL_3.0/Historico/
+  - [procesamiento] */15 * * * * /usr/bin/sh /data/procesamiento/PREProcesamiento/preProcesamiento/preProcesamiento_run.sh >> /data/procesamiento/crontab_preprocesamiento.log && /usr/bin/sh /data/procesamiento/Procesamiento/Gastel_Procesamiento/Gastel_Procesamiento_run.sh >> /data/procesamiento/crontab_procesamiento.log
+  - [/etc/cron.d/0hourly] SHELL=/bin/bash
+  - [/etc/cron.d/0hourly] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/cron.d/0hourly] MAILTO=root
+  - [/etc/cron.d/0hourly] 01 * * * * root run-parts /etc/cron.hourly
+  - [/etc/cron.d/raid-check] 0 1 * * Sun root /usr/sbin/raid-check
+  - [/etc/cron.d/sysstat] */10 * * * * root /usr/lib64/sa/sa1 1 1
+  - [/etc/cron.d/sysstat] 53 23 * * * root /usr/lib64/sa/sa2 -A
+  - [/etc/crontab] SHELL=/bin/bash
+  - [/etc/crontab] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/crontab] MAILTO=root
+
+Servicios activos: 77
+  * abrt-ccpp.service
+  * abrt-oops.service
+  * abrt-xorg.service
+  * abrtd.service
+  * accounts-daemon.service
+  * atd.service
+  * auditd.service
+  * avahi-daemon.service
+  * blk-availability.service
+  * bolt.service
+  * colord.service
+  * containerd.service
+  * crond.service
+  * cups.service
+  * dbora.service
+  * dbus.service
+  * docker.service
+  * ds_agent.service
+  * fwupd.service
+  * gdm.service
+  * gssproxy.service
+  * irqbalance.service
+  * iscsi-shutdown.service
+  * kdump.service
+  * kmod-static-nodes.service
+  * ksm.service
+  * ksmtuned.service
+  * libstoragemgmt.service
+  * libvirtd.service
+  * lvm2-lvmetad.service
+  * lvm2-monitor.service
+  * lvm2-pvscan@8:17.service
+  * lvm2-pvscan@8:3.service
+  * mcelog.service
+  * ModemManager.service
+  * network.service
+  * NetworkManager-wait-online.service
+  * NetworkManager.service
+  * nrpe.service
+  * polkit.service
+  * postfix.service
+  * rhel-dmesg.service
+  * rhel-domainname.service
+  * rhel-import-state.service
+  * rhel-readonly.service
+  * rngd.service
+  * rpcbind.service
+  * rsyslog.service
+  * rtkit-daemon.service
+  * smartd.service
+  * sshd.service
+  * sysstat.service
+  * systemd-fsck-root.service
+  * systemd-fsck@dev-mapper-centos\x2dhome.service
+  * systemd-fsck@dev-mapper-data\x2ddata.service
+  * systemd-journal-flush.service
+  * systemd-journald.service
+  * systemd-logind.service
+  * systemd-modules-load.service
+  * systemd-random-seed.service
+  * systemd-remount-fs.service
+  * systemd-sysctl.service
+  * systemd-tmpfiles-setup-dev.service
+  * systemd-tmpfiles-setup.service
+  * systemd-udev-settle.service
+  * systemd-udev-trigger.service
+  * systemd-udevd.service
+  * systemd-update-utmp.service
+  * systemd-user-sessions.service
+  * systemd-vconsole-setup.service
+  * tuned.service
+  * udisks2.service
+  * upower.service
+  * vdo.service
+  * vgauthd.service
+  * vmtoolsd.service
+  * wpa_supplicant.service
+
+----------------------------------------------------------------------
+SERVIDOR: WEBHSP04
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - [root] 50 23 * * * /scripts/backups.sh
+  - [/etc/crontab] SHELL=/bin/sh
+  - [/etc/crontab] PATH=/usr/bin:/usr/sbin:/sbin:/bin:/usr/lib/news/bin
+  - [/etc/crontab] MAILTO=root
+  - [/etc/crontab] -*/15 * * * *   root  test -x /usr/lib/cron/run-crons && /usr/lib/cron/run-crons >/dev/null 2>&1
+
+Servicios activos: 52
+  * apache2.service
+  * auditd.service
+  * cron.service
+  * dbus.service
+  * detect-part-label-duplicates.service
+  * dracut-shutdown.service
+  * ds_agent.service
+  * getty@tty1.service
+  * haveged.service
+  * iscsi.service
+  * kbdsettings.service
+  * klog.service
+  * kmod-static-nodes.service
+  * lvm2-lvmetad.service
+  * lvm2-monitor.service
+  * nfs.service
+  * nrpe.service
+  * nscd.service
+  * postfix.service
+  * rpcbind.service
+  * rsyslog.service
+  * snmpd.service
+  * sshd.service
+  * systemd-fsck-root.service
+  * systemd-fsck@dev-sda1.service
+  * systemd-fsck@dev-sda2.service
+  * systemd-journal-flush.service
+  * systemd-journald.service
+  * systemd-logind.service
+  * systemd-modules-load.service
+  * systemd-random-seed.service
+  * systemd-remount-fs.service
+  * systemd-sysctl.service
+  * systemd-tmpfiles-setup-dev.service
+  * systemd-tmpfiles-setup.service
+  * systemd-udev-settle.service
+  * systemd-udev-trigger.service
+  * systemd-udevd.service
+  * systemd-update-utmp.service
+  * systemd-user-sessions.service
+  * user@0.service
+  * venv-salt-minion.service
+  * vgauthd.service
+  * vmblock-fuse.service
+  * vmtoolsd.service
+  * vxpbx_exchanged.service
+  * wicked.service
+  * wickedd-auto4.service
+  * wickedd-dhcp4.service
+  * wickedd-dhcp6.service
+  * wickedd-nanny.service
+  * wickedd.service
+
+----------------------------------------------------------------------
+SERVIDOR: ENIGMA01DES
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 1 detectados.
+
+Persistencia (Cron activo):
+  - [postgres] 40 23 * * * /opt/backups/postgres/script/backup.sh
+  - [/etc/cron.d/php] 09,39 *     * * *     root   [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi
+  - [/etc/cron.d/sysstat] PATH=/usr/lib/sysstat:/usr/sbin:/usr/sbin:/usr/bin:/sbin:/bin
+  - [/etc/cron.d/sysstat] 5-55/10 * * * * root command -v debian-sa1 > /dev/null && debian-sa1 1 1
+  - [/etc/cron.d/sysstat] 59 23 * * * root command -v debian-sa1 > /dev/null && debian-sa1 60 2
+  - [/etc/crontab] SHELL=/bin/sh
+  - [/etc/crontab] PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/crontab] 17 *	* * *	root    cd / && run-parts --report /etc/cron.hourly
+  - [/etc/crontab] 25 6	* * *	root	test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.daily )
+  - [/etc/crontab] 47 6	* * 7	root	test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.weekly )
+  - [/etc/crontab] 52 6	1 * *	root	test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.monthly )
+
+Servicios activos: 46
+  * apache2.service
+  * apparmor.service
+  * auditd.service
+  * console-setup.service
+  * cron.service
+  * dbus.service
+  * ds_agent.service
+  * elasticsearch.service
+  * getty@tty1.service
+  * ifupdown-pre.service
+  * keyboard-setup.service
+  * kibana.service
+  * kmod-static-nodes.service
+  * logstash.service
+  * monitor.service
+  * nagios-nrpe-server.service
+  * networking.service
+  * ntp.service
+  * open-vm-tools.service
+  * php7.4-fpm.service
+  * polkit.service
+  * postgresql.service
+  * rsyslog.service
+  * salt-minion.service
+  * snmpd.service
+  * ssh.service
+  * systemd-journal-flush.service
+  * systemd-journald.service
+  * systemd-logind.service
+  * systemd-modules-load.service
+  * systemd-random-seed.service
+  * systemd-remount-fs.service
+  * systemd-sysctl.service
+  * systemd-sysusers.service
+  * systemd-tmpfiles-setup-dev.service
+  * systemd-tmpfiles-setup.service
+  * systemd-udev-trigger.service
+  * systemd-udevd.service
+  * systemd-update-utmp.service
+  * systemd-user-sessions.service
+  * tomcat.service
+  * traps_pmd.service
+  * unattended-upgrades.service
+  * user-runtime-dir@0.service
+  * user@0.service
+  * vgauth.service
+
+----------------------------------------------------------------------
+SERVIDOR: ESTIMTRACK01DES
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - [estimtrack] * * * * * cd /opt/apps/track_core_back/1.0.245/ && php artisan schedule:run >> /dev/null 2>&1
+  - [estimtrack] * * * * * cd /opt/apps/track_santpau_back/1.0.21/ && php artisan schedule:run >> /dev/null 2>&1
+  - [/etc/cron.d/0hourly] SHELL=/bin/bash
+  - [/etc/cron.d/0hourly] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/cron.d/0hourly] MAILTO=root
+  - [/etc/cron.d/0hourly] 01 * * * * root run-parts /etc/cron.hourly
+  - [/etc/crontab] SHELL=/bin/bash
+  - [/etc/crontab] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/crontab] MAILTO=root
+
+Servicios activos: 43
+  * auditd.service
+  * crond.service
+  * dbus.service
+  * ds_agent.service
+  * getty@tty1.service
+  * httpd.service
+  * irqbalance.service
+  * kdump.service
+  * kmod-static-nodes.service
+  * lvm2-lvmetad.service
+  * lvm2-monitor.service
+  * lvm2-pvscan@8:16.service
+  * lvm2-pvscan@8:2.service
+  * mysql.server.service
+  * network.service
+  * NetworkManager-wait-online.service
+  * NetworkManager.service
+  * nrpe.service
+  * ntpd.service
+  * polkit.service
+  * rhel-dmesg.service
+  * rhel-domainname.service
+  * rhel-import-state.service
+  * rhel-readonly.service
+  * rsyslog.service
+  * sshd.service
+  * systemd-journal-flush.service
+  * systemd-journald.service
+  * systemd-logind.service
+  * systemd-modules-load.service
+  * systemd-random-seed.service
+  * systemd-remount-fs.service
+  * systemd-sysctl.service
+  * systemd-tmpfiles-setup-dev.service
+  * systemd-tmpfiles-setup.service
+  * systemd-udev-trigger.service
+  * systemd-udevd.service
+  * systemd-update-utmp.service
+  * systemd-user-sessions.service
+  * systemd-vconsole-setup.service
+  * tuned.service
+  * vgauthd.service
+  * vmtoolsd.service
+
+----------------------------------------------------------------------
+SERVIDOR: GESTPRJ01DES
+----------------------------------------------------------------------
+Archivos IOC: 0 detectados.
+Procesos anómalos: 0 detectados.
+
+Persistencia (Cron activo):
+  - [root] 00 23 * * * /root/DUMPS_GPLANS/DUMP_GPLANS.sh
+  - [root] 00 01 * * * /var/www/html/gplans/processos/CALCUL_ASSTMP.sh
+  - [/etc/cron.d/0hourly] SHELL=/bin/bash
+  - [/etc/cron.d/0hourly] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/cron.d/0hourly] MAILTO=root
+  - [/etc/cron.d/0hourly] 01 * * * * root run-parts /etc/cron.hourly
+  - [/etc/crontab] SHELL=/bin/bash
+  - [/etc/crontab] PATH=/sbin:/bin:/usr/sbin:/usr/bin
+  - [/etc/crontab] MAILTO=root
+
+Servicios activos: 44
+  * auditd.service
+  * crond.service
+  * dbus.service
+  * ds_agent.service
+  * firewalld.service
+  * getty@tty1.service
+  * httpd.service
+  * irqbalance.service
+  * kdump.service
+  * kmod-static-nodes.service
+  * lvm2-lvmetad.service
+  * lvm2-monitor.service
+  * lvm2-pvscan@8:17.service
+  * lvm2-pvscan@8:3.service
+  * mysqld.service
+  * NetworkManager.service
+  * nrpe.service
+  * polkit.service
+  * postfix.service
+  * rhel-dmesg.service
+  * rhel-import-state.service
+  * rhel-readonly.service
+  * rhnsd.service
+  * rhsmcertd.service
+  * rsyslog.service
+  * sshd.service
+  * systemd-journal-flush.service
+  * systemd-journald.service
+  * systemd-logind.service
+  * systemd-modules-load.service
+  * systemd-random-seed.service
+  * systemd-remount-fs.service
+  * systemd-sysctl.service
+  * systemd-tmpfiles-setup-dev.service
+  * systemd-tmpfiles-setup.service
+  * systemd-udev-trigger.service
+  * systemd-udevd.service
+  * systemd-update-utmp.service
+  * systemd-user-sessions.service
+  * systemd-vconsole-setup.service
+  * tuned.service
+  * vgauthd.service
+  * vmtoolsd.service
+  * wpa_supplicant.service
+
