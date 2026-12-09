@@ -1,0 +1,107 @@
+---
+- name: Auditoria de Vulnerabilidad PHP (CVE-2026-109618 / CVE-2026-109619) - DMZ
+  hosts: dmz_linux
+  gather_facts: yes
+  become: yes
+  serial: 1
+  vars:
+    report_csv_path: "/opt/automatizacion/ansible/reportes/reporte_auditoria_php_dmz.csv"
+
+  pre_tasks:
+    - name: Asegurar directorio de reportes
+      delegate_to: localhost
+      run_once: true
+      become: no
+      file:
+        path: "/opt/automatizacion/ansible/reportes"
+        state: directory
+        mode: '0755'
+
+    - name: Asegurar encabezado CSV
+      delegate_to: localhost
+      run_once: true
+      become: no
+      check_mode: no
+      lineinfile:
+        path: "{{ report_csv_path }}"
+        line: "FECHA_HORA,SERVIDOR,IP,PHP_INSTALADO,VERSION_PHP,ESTADO_VULNERABILIDAD,PAQUETES"
+        create: yes
+        mode: '0600'
+
+  tasks:
+    - name: Comprobar existencia del binario php
+      command: which php
+      register: php_which
+      failed_when: false
+      changed_when: false
+
+    - name: Extraer version exacta de PHP si el binario existe
+      command: php -r 'echo PHP_VERSION;'
+      register: php_version_raw
+      when: php_which.rc == 0
+      failed_when: false
+      changed_when: false
+
+    - name: Consultar paquetes instalados en RHEL/SUSE
+      shell: rpm -qa | grep -E "php-[0-9]|php-common|php-fpm" | tr '\n' ' '
+      register: php_pkg_rpm
+      when: ansible_os_family in ['RedHat', 'Suse']
+      failed_when: false
+      changed_when: false
+
+    - name: Consultar paquetes instalados en Debian/Ubuntu
+      shell: dpkg-query -W -f='${binary:Package}=${Version} ' 'php*' 2>/dev/null
+      register: php_pkg_deb
+      when: ansible_os_family == 'Debian'
+      failed_when: false
+      changed_when: false
+
+    - name: Consolidar facts de PHP
+      set_fact:
+        php_installed: "{{ php_which.rc == 0 }}"
+        php_ver: "{{ (php_version_raw.stdout | default('N/A') | trim) if php_which.rc == 0 else 'N/A' }}"
+        php_pkgs: "{{ (php_pkg_rpm.stdout if ansible_os_family in ['RedHat', 'Suse'] else php_pkg_deb.stdout) | default('N/A') | trim }}"
+
+    - name: Evaluar estado de vulnerabilidad
+      set_fact:
+        vuln_status: >-
+          {% if not (php_installed | bool) or php_ver == 'N/A' or not php_ver %}
+            NO_INSTALADO
+          {% elif not (php_ver is regex('^[0-9]+(\.[0-9]+)+')) %}
+            VERSION_NO_RECONOCIDA ({{ php_ver }})
+          {% else %}
+            {% set v = php_ver %}
+            {% if v is version('8.2.0', '>=') and v is version('8.2.35', '<') %}
+              VULNERABLE (8.2 < 8.2.35)
+            {% elif v is version('8.3.0', '>=') and v is version('8.3.36', '<') %}
+              VULNERABLE (8.3 < 8.3.36)
+            {% elif v is version('8.4.0', '>=') and v is version('8.4.27', '<') %}
+              VULNERABLE (8.4 < 8.4.27)
+            {% elif v is version('8.5.0', '>=') and v is version('8.5.12', '<') %}
+              VULNERABLE (8.5 < 8.5.12)
+            {% elif v is version('8.2.0', '<') %}
+              VULNERABLE (EOL <= 8.1 Sin Parche)
+            {% else %}
+              SEGURO
+            {% endif %}
+          {% endif %}
+
+    - name: Registrar resultado en el reporte CSV consolidado
+      delegate_to: localhost
+      become: no
+      check_mode: no
+      lineinfile:
+        path: "{{ report_csv_path }}"
+        line: "{{ lookup('pipe', 'date +\"%Y-%m-%d %H:%M:%S\"') }},{{ inventory_hostname }},{{ ansible_host | default(ansible_default_ipv4.address | default('N/A')) }},{{ 'SI' if (php_installed | bool) else 'NO' }},{{ php_ver }},{{ vuln_status | trim }},\"{{ php_pkgs | default('NINGUNO') }}\""
+
+  post_tasks:
+    - name: Notificar fin de auditoria
+      delegate_to: localhost
+      run_once: true
+      become: no
+      debug:
+        msg:
+          - "=========================================================="
+          - "Auditoria completada."
+          - "Reporte disponible en: {{ report_csv_path }}"
+          - "=========================================================="
